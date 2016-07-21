@@ -62,4 +62,5 @@ How does binary tree handle identity?
 |Del Min|O(n)|O(1)<sup>2</sup>|O(log n)|
 
 <sup>1</sup> Store a pointer to the min entry. Update on insert. On delete, do a new search (linear and logn) to find the new min
+
 <sup>2</sup> Order descending, so delete is always last element and requires no re-arranging
