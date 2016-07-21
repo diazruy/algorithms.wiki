@@ -1,0 +1,45 @@
+## Growth Rates and Dominance relations
+* n! useless for n >= 0
+* 2n impractical for n > 40
+* n2 usable up to n = 10k, useless for n > 1M
+* n and nlogn practical 1B+
+* lgn
+* `1 < n log n < n < log n < n2 < n3 < 2n < n!`
+
+## Data Structures
+### Contiguous: Array, matrix, heap, hash table
+### Linked: lists, trees, graph
+### Containers
+Retrieval independent of content
+* Stacks
+* Queues
+
+### Dictionaries
+
+Retrieve data by content (search by key)
+
+|Operation|Unsorted Array|Sorted Array|Singly unsorted|Double unsorted|Singly sorted|Doubly sorted|
+|---|---|---|---|---|---|---|
+|Search|O(n)|O(logn)|O(n)|O(n)|O(n)|O(n)|
+|Insert|O(1)|O(n)|O(1)|O(1)|O(n)|O(n)|
+|Delete|O(1)<sup>1</sup>|O(n)|O(n)<sup>2</sup>|O(1)|O(n)<sup>2</sup>|(1)|
+|Succ|O(n)|O(n)|O(n)|O(n)|O(1)|O(1)|
+|Pred|O(n)|O(n)|O(n)|O(n)|O(n)<sup>2</sup>|O(1)|
+|Min|O(n)|O(1)|O(n)|O(n)|O(1)|O(1)|
+|Max|O(n)|O(1)|O(n)|O(n)|O(1)<sup>3</sup>|O(1)|
+
+
+<sup>1</sup> Swap A[x] with A[n] for constant time
+
+<sup>2</sup> Must spend linear time finding predecessor
+
+<sup>3</sup> Maintain separate pointer to tail of list (update on every insert/delete), with constant time on doubly linked lists. for singly linked, add an extra linear sweep to update the pointer on delete.
+
+### Binary tree
+* left, right, parent, item
+* O(height); h = logn for a balanced tree; h = for worst case insertion order
+* Search
+* Insert
+* Delete
+* Max/Min
+* Pred/Succ
