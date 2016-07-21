@@ -37,9 +37,20 @@ Retrieve data by content (search by key)
 
 ### Binary tree
 * left, right, parent, item
-* O(height); h = logn for a balanced tree; h = for worst case insertion order
+* Search is O(height); h = logn for a balanced tree; h = for worst case insertion order
 * Search
 * Insert
 * Delete
+  * 0 children: clear pointer to node
+  * 1 child: point grandparent to grandchild
+  * 2 children: relabel with key to next successor (min of right subtree), remove the successor node (with at most one child)
 * Max/Min
 * Pred/Succ
+
+How does binary tree handle identity?
+
+### Priority Queue
+
+* Insert
+* Find Min/ Find Max
+* Delete Min/ Delete Max
