@@ -64,3 +64,22 @@ How does binary tree handle identity?
 <sup>1</sup> Store a pointer to the min entry. Update on insert. On delete, do a new search (linear and logn) to find the new min
 
 <sup>2</sup> Order descending, so delete is always last element and requires no re-arranging
+
+### Hash tables
+ 
+Mathematical function on key to determine (large) integer position in Array
+
+#### Collisions
+
+* Chaining (buckets of linked lists) - considerable memory to pointers which could be used to make table larger
+* Open addressing - find desired location, if occupied, find next available open slot. Deletions complicated
+
+|Operation|Hash table (expected)|Hash table (worst case)|
+|---|---|---|
+|Search|O(n/m)|O(n)|
+|Insert|O(1)|O(1)|
+|Delete|O(1)|O(1)|
+|Succ|O(n+m)|O(n+m)|
+|Pred|O(n+m)|O(n+m)|
+|Min|O(n+m)|O(n+m)|
+|Max|O(n+m)|O(n+m)|
