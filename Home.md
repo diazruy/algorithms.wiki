@@ -83,3 +83,5 @@ Mathematical function on key to determine (large) integer position in Array
 |Pred|O(n+m)|O(n+m)|
 |Min|O(n+m)|O(n+m)|
 |Max|O(n+m)|O(n+m)|
+
+Often the best option for a dictionary
