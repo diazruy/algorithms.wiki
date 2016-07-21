@@ -54,3 +54,12 @@ How does binary tree handle identity?
 * Insert
 * Find Min/ Find Max
 * Delete Min/ Delete Max
+
+|Operation|Unsorted Array|Sorted Array|Balanced tree|
+|---|---|---|---|
+|Insert|O(1)|O(n)|O(log n)|
+|Find Min|O(1)<sup>1</sup>|O(1)<sup>1</sup>|O(1)<sup>1</sup>|
+|Del Min|O(n)|O(1)<sup>2</sup>|O(log n)|
+
+<sup>1</sup> Store a pointer to the min entry. Update on insert. On delete, do a new search (linear and logn) to find the new min
+<sup>2</sup> Order descending, so delete is always last element and requires no re-arranging
