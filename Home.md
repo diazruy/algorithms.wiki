@@ -85,3 +85,39 @@ Mathematical function on key to determine (large) integer position in Array
 |Max|O(n+m)|O(n+m)|
 
 Often the best option for a dictionary
+
+## Insertion sort
+
+- Incremental approach
+- In place
+- Find element, insert it in its right position in the sorted array (swap with last if smaller, until position is correct)
+- worst case O(n<sup>2</sup>)
+- average case O(n<sup>2</sup>)
+- Faster than merge sort for small n (<20)
+
+## Selection sort
+
+Find smallest element and exchanging with A[1], find next and exchange with A[2]...
+
+## Merge sort
+- divide and conquer
+- Divide: Divide sequence into two subsequences of n/2
+- Conquer: Sort the two subsequences recursively using merge sort 
+- Combine: Merge the two sorted subsequences
+  - Find smallest of the two sorted, add to array, when a sequence is done, add all the remaining ones from the other one.
+- O(n log n)
+
+## Heapsort
+
+Sorts in place
+Heaps: length and heap-size
+Parent: floor(k/2)
+Left: 2k
+Right: 2k + 1
+
+max-heap/min-heap: values in nodes obey _heap property_
+
+- max-heap: A[parent(k)] &ge; A[i]; heapsort
+- min-heap: A[parent(k)] &le; A[i]; priority queues
+
+height = number of edges in longest path (lg n)
