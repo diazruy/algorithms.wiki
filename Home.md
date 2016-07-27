@@ -51,9 +51,13 @@ How does binary tree handle identity?
 
 ### Priority Queue
 
+- Type of heap
+- max-priority/min-priority
+
 * Insert
 * Find Min/ Find Max
 * Delete Min/ Delete Max
+* Increase-key(S,x,k) (from new book only?)
 
 |Operation|Unsorted Array|Sorted Array|Balanced tree|
 |---|---|---|---|
@@ -115,7 +119,9 @@ Find smallest element and exchanging with A[1], find next and exchange with A[2]
 - Left: 2k
 - Right: 2k + 1
 - Leaves: &lfloor;n/2&rfloor; + 1, &lfloor;n/2&rfloor; + 2,... n
+  - Non-leaves: 1..&lfoor;n2&rfloor;
 - height: &lfloor;lg n)&rfloor;
+- O(n lg n)
 
 max-heap/min-heap: values in nodes obey _heap property_
 
@@ -123,3 +129,40 @@ max-heap/min-heap: values in nodes obey _heap property_
 - min-heap: A[parent(k)] &le; A[i]; priority queues
 
 height = number of edges in longest path (lg n)
+
+- max-heapify (O(h))
+  - floats value _down_ from parent to children
+  - start at top
+  - compare to left/right children
+  - swap with whichever of them if its larger
+  - max-heapify the child that got swapped
+- build-max-heap
+  - _heap-size_ = length(A)
+  - call max-heapify on each non-leaf node, from the bottom up
+- heapsort
+  - build-max-heap
+  - exchange A[n] with A[1]
+  - decrease _heap-size_ counter
+  - max-heapify root
+
+## Quicksort
+
+- worst case O(n<sup>2</sup>)
+- expected O(n log n)
+- In place
+- Divide: partition into A[p..q-1] and A[q+1..r] such that all in first are less than q and all in second are more than q. Compute index of q as part of this
+- Conquer: sort the two subarrays recursively with quicksort
+- Combine: nothing to do here
+
+- _partition(A, p, r)_
+  - pivot is A[r]
+  - i = p-1
+  - loop j from p to r-1
+    - if A[j] &le; pivot, i++, swap(A[i], A[j])
+  - swap(A[r], A[i+1]
+  - return i+1
+- _quicksort(A, p, r)
+  - if p < r
+    - q = partition(A, p, r)
+    - quicksort(A, p, q-1)
+    - quicksort(A, q+1, r)
