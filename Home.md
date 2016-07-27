@@ -153,6 +153,8 @@ height = number of edges in longest path (lg n)
 - Divide: partition into A[p..q-1] and A[q+1..r] such that all in first are less than q and all in second are more than q. Compute index of q as part of this
 - Conquer: sort the two subarrays recursively with quicksort
 - Combine: nothing to do here
+- worst case on sorted input (O(n<sup>2</sup>))
+- Randomizing input to obtain average-case performance
 
 - _partition(A, p, r)_
   - pivot is A[r]
