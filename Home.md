@@ -109,11 +109,13 @@ Find smallest element and exchanging with A[1], find next and exchange with A[2]
 
 ## Heapsort
 
-Sorts in place
-Heaps: length and heap-size
-Parent: floor(k/2)
-Left: 2k
-Right: 2k + 1
+- Sorts in place
+- Heaps: length and heap-size
+- Parent: &lfloor;k/2&rfloor;
+- Left: 2k
+- Right: 2k + 1
+- Leaves: &lfloor;n/2&rfloor; + 1, &lfloor;n/2&rfloor; + 2,... n
+- height: &lfloor;lg n)&rfloor;
 
 max-heap/min-heap: values in nodes obey _heap property_
 
