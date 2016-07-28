@@ -168,3 +168,32 @@ height = number of edges in longest path (lg n)
     - q = partition(A, p, r)
     - quicksort(A, p, q-1)
     - quicksort(A, q+1, r)
+
+## Counting sort
+
+- stable
+- O(n)
+- Assumes integers in a small range
+- second array (C) of length equal to highest value + 1 (from 0 to k) in original array
+- Loop over A and increment the value of C[A[j]] to get a total number of elements equal to i at C[i]
+- Increment C[i] by C[i-1] (to get number of elements less than or equal to i at C[i]
+- Loop from the end down to 1, and copy into B at the position indicated by the value of --C[A[j]]
+
+## Radix sort
+
+- uses counting sort (or some other stable sorting) to sort each of the digits
+- O(n)
+- Sort by least significant digit, then second, then third, etc.
+- Might make fewer passes than quicksort over the n keys, but each pass may be longer
+- Which one is preferable depends on implementations, underlying machine (quicksort uses hardware caches more effectively) and the input data.
+- Not in place, so if primary memory is scarce, an in place algo may be preferable
+
+## Bucket sort
+
+- Assumes input is uniformly distributed over [0,1]
+- Divide interval into n equal sized buckets
+- Distribute elements into corresponding bucket
+- Sort bucket (with insertion sort, given that small number is expected)
+- Join items from the buckets
+- Requires additional n-sized array of linked lists
+- O(n)
