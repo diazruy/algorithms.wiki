@@ -7,12 +7,13 @@
 * `1 < n log n < n < log n < n2 < n3 < 2n < n!`
 
 ## Data Structures
-### Contiguous: Array, matrix, heap, hash table
-### Linked: lists, trees, graph
-### Containers
-Retrieval independent of content
-* Stacks
-* Queues
+
+- Contiguous: Array, matrix, heap, hash table
+- Linked: lists, trees, graph
+- Containers
+  - Retrieval independent of content
+    * Stacks
+    * Queues
 
 ### Dictionaries
 
@@ -72,7 +73,7 @@ How does binary tree handle identity?
 ### Hash tables
  
 Mathematical function on key to determine (large) integer position in Array
-
+Under reasonable assumptions, search is O(1) (but can be O(n) under some circumstances)
 #### Collisions
 
 * Chaining (buckets of linked lists) - considerable memory to pointers which could be used to make table larger
@@ -89,6 +90,34 @@ Mathematical function on key to determine (large) integer position in Array
 |Max|O(n+m)|O(n+m)|
 
 Often the best option for a dictionary
+
+### Direct Address table
+
+- One array position for every possible key. 
+Element with key k is stored in slot k
+- Lots of wasted space if few keys are used
+- If universe of keys is large, might be impractical or impossible
+- O(1) in worst case
+
+### Hash table
+
+- O(1) in _average_ case
+- Element k is stored in h(k) (hash function)
+- Hash function reduces the range of array indices that need to be handled (the size m of the possible outcomes of the hash function)
+
+### Hash functions
+
+- Division method
+  - E.g. h(k) = k mod m
+  - A prime not too close to an exact power of 2 is often a good choice for m
+- Multiplication method
+  - h(k) = &lfloor;m (k A mod 1)&rfloor;  (with 0 < A < 1; kA mod 1 is the fractional part of kA
+  - _m_ is usually a power of 
+- Universal hashing 
+  - Choose a random hashing function from a carefully designed class of functions at the beginning of execution
+  - Guarantees no single input will always evoke worst-case
+- Perfect hashing
+  - Elements hashing to slot j are re-hashed into a Secondary hash table. Each slot has different constants for the hash function
 
 ## Insertion sort
 
@@ -197,3 +226,26 @@ height = number of edges in longest path (lg n)
 - Join items from the buckets
 - Requires additional n-sized array of linked lists
 - O(n)
+
+## Data Structures
+
+### Pointers and Objects
+
+- Multiple arrays (one for key, one for next one for prev)
+  - Variable pointing to Head of list
+  - Variable pointing to head of _free_
+- Single array, with known length (3 elements per object for next, key, prev). Can be used for heterogeneous, but its more complex (store length?)
+
+### Trees
+
+## Binary tree
+
+- Three fields: parent, left, right
+- Pointer to root of tree
+
+## Rooted tree with unbounded branches
+
+- Fixed number of arrays not viable, lots of wasted space on a sparse tree
+- parent, left-child, right sibling
+- pointer to root of tree
+
