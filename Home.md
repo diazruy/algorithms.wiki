@@ -38,7 +38,7 @@ Retrieve data by content (search by key)
 
 ### Binary tree
 * left, right, parent, item
-* Search is O(height); h = logn for a balanced tree; h = for worst case insertion order
+* Search is O(height); h = logn for a balanced tree; h = n for worst case insertion order
 * Search
 * Insert
 * Delete
@@ -48,7 +48,17 @@ Retrieve data by content (search by key)
 * Max/Min
 * Pred/Succ
 
-How does binary tree handle identity?
+- How does binary tree handle identity?
+- Can be used for dictionaries and priority queue
+- Binary search tree property: if node y is in left subtree of x, key[y] &le; key[x]; if node y is in right subtree of x, key[x] &le; key[y]
+- Inorder tree walk - print out keys in sorted order
+  ```
+  inorder(x) ->
+    if x != nil
+      inorder(x.left)
+      print x.key
+      inorder(x.right)
+  ```
 
 ### Priority Queue
 
