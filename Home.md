@@ -53,12 +53,28 @@ Retrieve data by content (search by key)
 - Binary search tree property: if node y is in left subtree of x, key[y] &le; key[x]; if node y is in right subtree of x, key[x] &le; key[y]
 - Inorder tree walk - print out keys in sorted order
   ```
-  inorder(x) ->
-    if x != nil
-      inorder(x.left)
-      print x.key
-      inorder(x.right)
+  inorder = (node)->
+    if node != nil
+      inorder(node.left)
+      print node.key
+      inorder(node.right)
   ```
+- Search
+  ```
+  searchRecursive = (node, k) ->
+    return node if node.nil? || node.key == k
+    if k < node.key
+      search(node.left, k)
+    else
+      search(node.right, k)
+  # More efficient on most computers (why?)
+  searchIterative = (node, k) ->
+    while x != nil && k != node.key
+      if k < node.key
+        node = node.left
+      else
+        node = node.right
+ ```
 
 ### Priority Queue
 
@@ -248,12 +264,12 @@ height = number of edges in longest path (lg n)
 
 ### Trees
 
-## Binary tree
+#### Binary tree
 
 - Three fields: parent, left, right
 - Pointer to root of tree
 
-## Rooted tree with unbounded branches
+#### Rooted tree with unbounded branches
 
 - Fixed number of arrays not viable, lots of wasted space on a sparse tree
 - parent, left-child, right sibling
