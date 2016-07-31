@@ -39,6 +39,7 @@ Retrieve data by content (search by key)
 ### Binary tree
 * left, right, parent, item
 * Search is O(height); h = logn for a balanced tree; h = n for worst case insertion order
+  * A randomly built tree gives a height of logn
 * Search
 * Insert
 * Delete
@@ -74,7 +75,74 @@ Retrieve data by content (search by key)
         node = node.left
       else
         node = node.right
- ```
+  ```
+  ```
+  treeSuccessor = (x) -> # O(h)
+    if x.right?
+      treeMinimum(x.right)
+    else
+      y = x.parent
+      while y? && y.right == x
+        x = y
+        y = y.parent
+      return y
+
+  treeInsert = (tree, z)->  # O(h)
+    y = nil
+    x = tree.root
+    while x?
+      y = x
+      if z.key < x.key
+        x = x.left
+      else
+        x = x.right
+    z.parent = y
+    if y == nil
+      tree.root = y
+    else if z.key < y.key
+      y.left = z
+    else
+      y.right = z
+
+  treeInsertRecursive = (tree, key, parent) ->
+    if tree == null
+      node = 
+        key: key
+        left: null
+        right: null
+        parent: parent
+      tree = node
+      return
+    if x < tree.key
+      treeInsertRecursive(x.left, key, x) # how to pass left as a "pointer"?
+    else
+      treeInsertRecursive(x.right, key, x)
+
+  treeDelete = (tree, z) -> # O(h)
+    if z.left == nil || z.right == nil # Zero or One child
+      y = z
+    else # Two children
+      y = treeSuccessor(z)
+    if y.left?
+      x = y.left
+    else
+      x = y.right
+    if x? # No children
+      x.parent = y.parent
+    
+    if y.parent == nil
+      tree.root = x
+    else if y == y.parent.left
+      y.parent.left = x
+    else
+      y.parent.right = x
+    
+    if y != z
+      z.key = y.key
+      # copy sattelite data into z
+    
+    return y
+  ```
 
 ### Priority Queue
 
