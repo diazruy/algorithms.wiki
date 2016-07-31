@@ -144,6 +144,33 @@ Retrieve data by content (search by key)
     return y
   ```
 
+#### Re-Black trees
+
+* balanced, guarantees O(lg n) operations
+* extra bit of storage per node (colour: red/black)
+* Properties:
+  - every node is either red or black
+  - root is black
+  - every leaf (nil) is black
+  - if a node is red, both children are black
+  - for each node, all paths from node to descendant leaves have same number of black nodes
+* Pointer structure adjusted through rotations which preserve the properties. 
+  - Left rotate assumes right child is not nil
+  - Right rotate assumes left child is not nil
+  - Rotation pivots around the link from x to y, making y the new root of the subtree and x the left child of y and ys left child becomes x's right child
+  ```
+    x
+   / \
+  A   y
+     / \
+     B  C
+  Left Rotate(T, x)
+    y
+   / \
+   x C
+  / \
+  A B
+  ```
 ### Priority Queue
 
 - Type of heap
