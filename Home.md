@@ -164,13 +164,18 @@ Retrieve data by content (search by key)
   A   y
      / \
      B  C
-  Left Rotate(T, x)
-    y
-   / \
-   x C
+  Left Rotate(T, x) # O(1)
+     y
+    / \
+   x  C
   / \
   A B
   ```
+* After inserting (just like regular insert) setting the new node as red, run an auxiliary RB-Insert-Fixup to recolour nodes and perform rotations
+  * Case 1: z's uncle is red - recolour parent and uncle black and grandparent red. Repeat with grandparent as z
+  * Case 2: z's uncle y is black and z is a right child - left rotation on z's parent, ans z becomes z's new left (the former parent) to transform to case 3
+  * Case 3: z's uncle y is black and z is a left child - (colour changes?) rotate right
+* After deleting, run auxiliar rb-delete-fixup if y is black (the spliced node)
 ### Priority Queue
 
 - Type of heap
