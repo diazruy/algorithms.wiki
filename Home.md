@@ -375,3 +375,36 @@ height = number of edges in longest path (lg n)
 - parent, left-child, right sibling
 - pointer to root of tree
 
+## Dynamic Programming
+
+- Applicable to optimization problems where there is an _optimal substructure_ and _overlapping subproblems_.
+
+### Optimal substructure
+
+- if an optimal solution to the problem contains within it optimal solutions to subproblems. This could also mean that a Greedy strategy applies.
+- must ensure that the range of subproblems considered includes those used in an optimal solution
+- Pattern:
+  # you show that a solution consists of making a choice. Making choice leaves one or more subproblems to solve
+  # you suppose that for a given problem you are given the choice that leads to an optimal solution
+  # given this choice, determine which subproblems ensue and how to characterize the resulting space of subproblems
+  # show that the solutions to the subproblems used within the optima solution must themselves be optimal by using a cut-and-paste technique
+- uses optimal substructure in a bottom-up fashion (as opposed to greedy which is top-down)
+- subproblems must be independent (the solution to one subproblem does not affect the solution to another subproblem). They do not share resources
+
+### Overlapping subproblems
+
+- the space of subproblems must be "small" so that a recursive algorithm solves the same subproblems over and over rather than generating new subproblems
+- they're the same subproblem that occurs as a subproblem of different problems
+- a problem where divide and conquer is more suitable is that where each a new problem arises at each step of the recursion
+- we often store which choice we made in each subproblem so that we don't need to reconstruct this information from the costs that we stored.
+
+### Memoization
+
+- memoize the natural, but inefficient, recursive algorithm
+- maintain a table with subproblem solutions bu the control structure for filling the table is more like the recursive algorithm
+- each entry in table has initial special value to incidate it has not been filled yet
+- first time a subproblem is encountered, its solution is stored in the table
+- each subsequent time, the value from the table is looked up and returned
+- presupposes that the set of subproblem parameters is known and that the relation between table positions and subproblems is established. Alternatively, memoize by hashing the subproblem parameters as keys
+- if all subproblems must be solved at least once, bottom-up DP algorith usually outperforms a top-down memoized by a constant factor.
+- if some subproblems in the space need not be solved, the memoized solution only solves the ones that are definitely required.
