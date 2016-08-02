@@ -144,7 +144,7 @@ Retrieve data by content (search by key)
     return y
   ```
 
-#### Re-Black trees
+#### Red-Black trees
 
 * balanced, guarantees O(lg n) operations
 * extra bit of storage per node (colour: red/black)
