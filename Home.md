@@ -273,6 +273,20 @@ Element with key k is stored in slot k
 - average case O(n<sup>2</sup>)
 - Faster than merge sort for small n (<20)
 
+### Graphs
+
+Data Structures:
+- Adjacency matrices 
+  - Impractical for graphs with more than 1k vertices (1M entries)
+  - Make sense only for small or very dense (complete) graphs
+  - Better suited for all-pairs shortest path algorith
+  - Better suited for algorithms that repeatedly ask is (i,j) in G. Most graph algos can be designed to eliminate the queries
+
+- Adjacency lists
+  - Best for most purposes
+  - Can better handle satellite data
+Converting between the two only costs linear time
+
 ## Selection sort
 
 Find smallest element and exchanging with A[1], find next and exchange with A[2]...
