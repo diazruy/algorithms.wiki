@@ -35,6 +35,17 @@ Retrieve data by content (search by key)
 <sup>2</sup> Must spend linear time finding predecessor
 
 <sup>3</sup> Maintain separate pointer to tail of list (update on every insert/delete), with constant time on doubly linked lists. for singly linked, add an extra linear sweep to update the pointer on delete.
+- Possible data structures:
+  - Unsorted arrays or linked lists. Bad for dictionaries larger than 50 or 100 items
+  - Sorted linked lists or arrays. Not worth effort unless eliminating duplicates (for binary search). Only appropriate with few insertions/deletions
+  - Hash table - for moderate to large number of keys 100-10M). 
+    - Num buckets should be about the size of the number of items expected to be put in table
+    - With open addressing, 30% more
+    - selecting num buckets to be a prime number minimizes the dangers of a bad hash function
+  - Binary search trees
+    - random search - insert node at leaf where it can be found, no rebalancing
+    - balanced tree - use rotation to restructure
+  - B-trees - for data sets that don't fit into main memory (more than 1M items)
 
 ### Binary tree
 * left, right, parent, item
@@ -176,10 +187,13 @@ Retrieve data by content (search by key)
   * Case 2: z's uncle y is black and z is a right child - left rotation on z's parent, ans z becomes z's new left (the former parent) to transform to case 3
   * Case 3: z's uncle y is black and z is a left child - (colour changes?) rotate right
 * After deleting, run auxiliar rb-delete-fixup if y is black (the spliced node)
+
 ### Priority Queue
 
 - Type of heap
 - max-priority/min-priority
+- Allow retrieval in terms of which has highest priority (opposed to insertion time like stack or queue)
+- If application will perform no insertions after initial query, no need for an explicit priority queue, just sort by priority and proceed top to bottom. If mixing insertions, deletions and queries, a priority queue is needed
 
 * Insert
 * Find Min/ Find Max
@@ -195,6 +209,11 @@ Retrieve data by content (search by key)
 <sup>1</sup> Store a pointer to the min entry. Update on insert. On delete, do a new search (linear and logn) to find the new min
 
 <sup>2</sup> Order descending, so delete is always last element and requires no re-arranging
+
+Available data structures:
+- Sorted array or list - efficient to identify max/min and delete it. Maintaining order is slow. Only suitable with few insertions
+- Binary heaps - support insertion and extract min efficiently. Right choice when upper bound of number of items is known. Weakness mitigated by dynamic arrays
+- Binary search tree - smallest element is always leftmost leaf, largest is rightmost. Most appropriate when you need other dictionary operations, or unbounded key range and don't know max priority queue size in advance
 
 ### Hash tables
  
