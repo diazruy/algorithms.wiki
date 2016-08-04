@@ -285,7 +285,49 @@ Data Structures:
 - Adjacency lists
   - Best for most purposes
   - Can better handle satellite data
+  - Structure
+    - edge (x,y) represented by edgenode with vertex (y), weight and next (edgenode)
+    - graph: array of edgenodes, array of outdegree of each vertex, num vertices, num edges, isDirected (directed graphs include an edge only from x to y, but not from y to x
 Converting between the two only costs linear time
+
+#### Traversal
+
+- Mark each vertex during exploration as: undiscovered -> discovered -> processed
+- Ignore edges that go to discovered/processed nodes
+- Graph could have separate connected components
+
+##### Breadth-first Search
+
+```coffeescript
+BFS = (G, start) ->
+  for u in G.vertices (except start)
+    u.state = 'undiscovered'
+    u.parent = nil
+  start.state = 'discovered'
+  s.parent = nil
+  queue = new Q()
+  queue.enqueue(s)
+  until queue.isEmpty
+    u = queue.dequeue
+    processVertexEarly(u)
+    for edgenode in u.edges
+      v = edgenode.vertex
+      if v.state == 'processed' || g.isDirected
+        processEdge(u, v)
+      if v.state == 'undiscovered'
+        v.state = 'discovered'
+        v.parent = u
+        queue.enqueue(v)
+     u.state = 'processed'
+     processVertexLate(u)
+```
+- Useful to find interesting paths
+- Unique path from root to node x is the shortes path. Can reconstruct path following ancestor chain up from x.parent (can be done with a stack or recursively
+- Find number of connected components
+- Two-coloring bipartite graphs 
+
+#### Depth-First search
+
 
 ## Selection sort
 
