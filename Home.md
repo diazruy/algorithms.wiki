@@ -309,7 +309,7 @@ BFS = (G, start) ->
   queue.enqueue(s)
   until queue.isEmpty
     u = queue.dequeue
-    processVertexEarly(u)
+    processVertexEarly(u.vertex)
     for edgenode in u.edges
       v = edgenode.vertex
       if v.state == 'processed' || g.isDirected
@@ -327,7 +327,96 @@ BFS = (G, start) ->
 - Two-coloring bipartite graphs 
 
 #### Depth-First search
+- Uses a stack instead of a queue
+- Keeping track of traversal time (tick every time we enter or exit a vertex) allows certain features
+- DFS has recursive implementation which eliminates need for stack
+```coffeescript
+time = 0
+finished = false
+DFS = (graph, u) ->
+  return if(finished) # allow for search termination
+  u.state = 'discovered'
+  processVertex(u)
+  u.entry = time
+  time++
+  for edgenode in u.edges
+    processVertexEarly(edgenode.vertex)
+    v = edge.vertex
+    if v.isUndiscovered()
+      v.parent = u
+      processEdge(u, v) # treeEdge
+      DFS(graph, v)
+    else if !v.isProcessed() || g.isDirected 
+      processEdge(v, y) # backEdge
+      return if finished
+    processVertexLate(v)
+    u.state = 'processed'
+    u.exit = time
+    time++
 
+processEdge = (x, y) ->
+  if y.parent == x 
+    # Tree edge
+  if y.isDiscovered() && !y.isProcessed()
+    # Back edge
+  # On directed graphs
+  if y.isProcessed() 
+    if y.entry > x.entry 
+      # Forward edge
+    else
+      # Cross edge
+
+  if isBackEdge && x.parent != y && y.entry < x.reachableAncestor # reachableAncestor initialized to itself
+    x.reachableAncestor = y
+```
+
+- Time intervals allow
+  - identification of ancestry (time interval of y must be properly nested within ancestor x)
+  - number of descendants - (exit - entry)/2
+  - useful in topological sorting and biconnected/strongly-connected components
+- Partitions edges of undirected graph into:
+  - tree edges: discover new vertices, encoded in parent relation
+  - back edges: those whose other endpoint is an ancestor of the vertex being expanded (point back into the tree)
+- Applications
+  - Finding cycles - back edges indicate cycles in an undirected graph. If no back edges exist, there are no cycles (set `finished = true` in processEdge to finish early)
+  - Articulation vertices (cut-nodes) - removal of which disconnects a connected component. Graphs without an articulation vertex are called biconnected
+    - If root has more than one child, it's an articulation vertex (root cut-node)
+    - if `x.reachableAncestor == x`, deleting the edge (x.parent, x) disconnects the graph, so v.parent must be articulation vertex (bridge cut-node). x is also an articulation vertex unless it's a leaf (leaves are never articulation vertices).
+    - if `x.reachableAncestor == x.parent`, deleting x.parent must sever x, and therefore is a parent cut-node
+    - Calculate and update `reachableAncestor` in `processVertexLate`
+    ```coffeescript
+    processVertexLate = (v) ->
+      timeV = v.reachableAncestor.entry
+      timeParent = v.parent.reachableAncestor.entry
+      if timeV < timeParent
+        v.parent.reachableAncestor = v.reachableAncestor
+    ```
+  - Find Bridge edges - edge (x,y) is a bridge if a) it's a tree edge and b) there are no back edges from y or below to x or above
+
+##### DFS on Directed graphs
+- Topological sorting - on Directed Acyclic Graphs (DAG) orders vertices on a line such that all directed edges go left to right. Not possible if graph contains a directed cycle. Each DAG has at least one topological sort.   
+  - Applications 
+    - Allows an ordering to process each vertex before any of its successors. 
+    - Seeking for shortest (or longest path) from x to y, no vertex appearing after y in topological order can be part of the path
+  - A directed graph is a DAG only if no back edges are found.
+  - Labeling vertices in the reverse order that they are marked as processed find a topological sort for a DAG
+  ```coffeescript
+  processVertexLate = (v) ->
+    stack.push(v)
+
+  topologicalSort = (graph) ->
+    stack = Stack.new
+    for vertex in g.vertices
+      if !vertex.isDiscovered()
+        DFS(g, vertex)
+    printStack(stack)
+  ```
+- Strongly Connected Components - when there is a directed path between any two vertices
+  - Do a BFS or DFS from an arbitrary vertex. Unless every vertex is reachable from v, it can't be strongly connected
+  - Repeat same search reversing all edges
+  - Graph is strongly connected if all vertices are reachable from v and v is reachable from all vertices
+  - Non-strongly connected graphs can be broken down into strongly connected components.
+    - Find directed cycles with DFS (any back edge plus down path is a cycle, all vertices of which form a strongly connected component. Reduce to single vertex and repeat. Terminate when no directed cycle remains and each vertex represents a strongly connected component
 
 ## Selection sort
 
