@@ -322,7 +322,7 @@ BFS = (G, start) ->
      processVertexLate(u)
 ```
 - Useful to find interesting paths
-- Unique path from root to node x is the shortes path. Can reconstruct path following ancestor chain up from x.parent (can be done with a stack or recursively
+- Unique path from root to node x is the shortest path **on onweighted graphs**. Can reconstruct path following ancestor chain up from x.parent (can be done with a stack or recursively
 - Find number of connected components
 - Two-coloring bipartite graphs
 
@@ -394,7 +394,8 @@ processEdge = (x, y) ->
   - Find Bridge edges - edge (x,y) is a bridge if a) it's a tree edge and b) there are no back edges from y or below to x or above
 
 ##### DFS on Directed graphs
-- Topological sorting - on Directed Acyclic Graphs (DAG) orders vertices on a line such that all directed edges go left to right. Not possible if graph contains a directed cycle. Each DAG has at least one topological sort.
+- Topological sorting - on Directed Acyclic Graphs (DAG) orders vertices on a line such that all directed edges go left to right.
+Not possible if graph contains a directed cycle. Each DAG has at least one topological sort.
   - Applications
     - Allows an ordering to process each vertex before any of its successors.
     - Seeking for shortest (or longest path) from x to y, no vertex appearing after y in topological order can be part of the path
@@ -416,7 +417,66 @@ processEdge = (x, y) ->
   - Repeat same search reversing all edges
   - Graph is strongly connected if all vertices are reachable from v and v is reachable from all vertices
   - Non-strongly connected graphs can be broken down into strongly connected components.
-    - Find directed cycles with DFS (any back edge plus down path is a cycle, all vertices of which form a strongly connected component. Reduce to single vertex and repeat. Terminate when no directed cycle remains and each vertex represents a strongly connected component
+    - Find directed cycles with DFS (any back edge plus down path is a cycle, all vertices of which form a strongly connected component.
+    Reduce to single vertex and repeat. Terminate when no directed cycle remains and each vertex represents a strongly connected component
+
+##### Shorted path on weighted graphs
+
+###### Dijkstra's Alorthm
+
+- Proceeds in a number of rounds finding the shortest path from s to some new vertex x, where the new vertex is that which minimizes the total
+distance so far (dist(s, v<sub>i</sub>)plus the distance to the new vertex (w(v<sub>i</sub>, x))
+- Once we find the shortest path to x, we check all outgoing edges of x to see whether there's a better path from s so some unknown vertex through x
+- Only works correctly on graphs with non-negative edges
+
+```coffeescript
+# Pseudocode
+dijkstra = (G, s, t) ->
+  known = [s]
+  dist = Infinity for i in [0..n]
+  for each edge (s,v)
+    dist[v] = w(s, v)
+  last = s
+  while s!= t
+    vnext = unknown vertex minimizing dist[v]
+    for each edge (v<sub>next</sub>, x)
+      dist[x] = min(dist[x], dist[vnext] + w(vnext, x))
+    last = vnext
+    known.push(vnext)
+
+dijkstra = (G, start) -> # Finds shortest path to ALL vertices
+  inTree = [], distance = [], parent =[]
+  for i in [0..g.numVertices]
+    inTree.push(false)
+    distance.push(Math.Infinity)
+    parent.push(-1)
+
+  distance[s] = 0
+  v = start
+  while inTree[v] == false
+    inTree[v] = true
+    p = g.edges[v]
+    while p != nil
+      w = p.y
+      weight = p.weight
+      if distance[w] > distance[v] + weight
+        distance[w] = distance[v] + weight
+        parent[w] = v
+      p = p.next
+
+    v = 1
+    dist = Math.Infinity
+    for i in [0..g.numVertices]
+      if inTree[i] == false && (dist > distance[i])
+        dist = distance[i]
+        v = i
+```
+
+###### A\* Alorthm
+
+- When choosing next node x, take into account the estimated cost to the goal using heuristics. A common one is linear distance
+- Choose node that minimzes dist(s,v) + weight(v,x) + estimatedCostToGoal(x)
+- Dijsktra is a special case of this where the estimated cost is always 0.
 
 ## Selection sort
 
@@ -727,4 +787,13 @@ limit transitions to local improvements and optimizations
   - At starting temperatures, most transitions are accepted and as tme goes by, this chance gets reduced (Probability is inversely proportional to (k-t))
 - Stop when current solution has not changed or improved with the last iteration
 
+## String Matching
+
+- For short patterns, trivial O(mn) algorithm suffices (hard to beat for m < 5 ). _Usually_ runs in linear time
+  - On a mismatch, we don't need to go back to the spot where the pattern match began, we can continue
+  from where the mismatch happened
+
+## Combination (Binomial coefficient, n-choose-k)
+
+- <sub>n</sub>C<sub>k</sub> = n! / k!(n-k)
 
