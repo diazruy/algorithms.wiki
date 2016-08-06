@@ -38,7 +38,7 @@ Retrieve data by content (search by key)
 - Possible data structures:
   - Unsorted arrays or linked lists. Bad for dictionaries larger than 50 or 100 items
   - Sorted linked lists or arrays. Not worth effort unless eliminating duplicates (for binary search). Only appropriate with few insertions/deletions
-  - Hash table - for moderate to large number of keys 100-10M). 
+  - Hash table - for moderate to large number of keys 100-10M).
     - Num buckets should be about the size of the number of items expected to be put in table
     - With open addressing, 30% more
     - selecting num buckets to be a prime number minimizes the dangers of a bad hash function
@@ -117,7 +117,7 @@ Retrieve data by content (search by key)
 
   treeInsertRecursive = (tree, key, parent) ->
     if tree == null
-      node = 
+      node =
         key: key
         left: null
         right: null
@@ -140,18 +140,18 @@ Retrieve data by content (search by key)
       x = y.right
     if x? # No children
       x.parent = y.parent
-    
+
     if y.parent == nil
       tree.root = x
     else if y == y.parent.left
       y.parent.left = x
     else
       y.parent.right = x
-    
+
     if y != z
       z.key = y.key
       # copy sattelite data into z
-    
+
     return y
   ```
 
@@ -165,7 +165,7 @@ Retrieve data by content (search by key)
   - every leaf (nil) is black
   - if a node is red, both children are black
   - for each node, all paths from node to descendant leaves have same number of black nodes
-* Pointer structure adjusted through rotations which preserve the properties. 
+* Pointer structure adjusted through rotations which preserve the properties.
   - Left rotate assumes right child is not nil
   - Right rotate assumes left child is not nil
   - Rotation pivots around the link from x to y, making y the new root of the subtree and x the left child of y and ys left child becomes x's right child
@@ -216,7 +216,7 @@ Available data structures:
 - Binary search tree - smallest element is always leftmost leaf, largest is rightmost. Most appropriate when you need other dictionary operations, or unbounded key range and don't know max priority queue size in advance
 
 ### Hash tables
- 
+
 Mathematical function on key to determine (large) integer position in Array
 Under reasonable assumptions, search is O(1) (but can be O(n) under some circumstances)
 #### Collisions
@@ -238,7 +238,7 @@ Often the best option for a dictionary
 
 ### Direct Address table
 
-- One array position for every possible key. 
+- One array position for every possible key.
 Element with key k is stored in slot k
 - Lots of wasted space if few keys are used
 - If universe of keys is large, might be impractical or impossible
@@ -257,8 +257,8 @@ Element with key k is stored in slot k
   - A prime not too close to an exact power of 2 is often a good choice for m
 - Multiplication method
   - h(k) = &lfloor;m (k A mod 1)&rfloor;  (with 0 < A < 1; kA mod 1 is the fractional part of kA
-  - _m_ is usually a power of 
-- Universal hashing 
+  - _m_ is usually a power of
+- Universal hashing
   - Choose a random hashing function from a carefully designed class of functions at the beginning of execution
   - Guarantees no single input will always evoke worst-case
 - Perfect hashing
@@ -276,7 +276,7 @@ Element with key k is stored in slot k
 ### Graphs
 
 Data Structures:
-- Adjacency matrices 
+- Adjacency matrices
   - Impractical for graphs with more than 1k vertices (1M entries)
   - Make sense only for small or very dense (complete) graphs
   - Better suited for all-pairs shortest path algorith
@@ -324,7 +324,7 @@ BFS = (G, start) ->
 - Useful to find interesting paths
 - Unique path from root to node x is the shortes path. Can reconstruct path following ancestor chain up from x.parent (can be done with a stack or recursively
 - Find number of connected components
-- Two-coloring bipartite graphs 
+- Two-coloring bipartite graphs
 
 #### Depth-First search
 - Uses a stack instead of a queue
@@ -346,7 +346,7 @@ DFS = (graph, u) ->
       v.parent = u
       processEdge(u, v) # treeEdge
       DFS(graph, v)
-    else if !v.isProcessed() || g.isDirected 
+    else if !v.isProcessed() || g.isDirected
       processEdge(v, y) # backEdge
       return if finished
     processVertexLate(v)
@@ -355,13 +355,13 @@ DFS = (graph, u) ->
     time++
 
 processEdge = (x, y) ->
-  if y.parent == x 
+  if y.parent == x
     # Tree edge
   if y.isDiscovered() && !y.isProcessed()
     # Back edge
   # On directed graphs
-  if y.isProcessed() 
-    if y.entry > x.entry 
+  if y.isProcessed()
+    if y.entry > x.entry
       # Forward edge
     else
       # Cross edge
@@ -394,9 +394,9 @@ processEdge = (x, y) ->
   - Find Bridge edges - edge (x,y) is a bridge if a) it's a tree edge and b) there are no back edges from y or below to x or above
 
 ##### DFS on Directed graphs
-- Topological sorting - on Directed Acyclic Graphs (DAG) orders vertices on a line such that all directed edges go left to right. Not possible if graph contains a directed cycle. Each DAG has at least one topological sort.   
-  - Applications 
-    - Allows an ordering to process each vertex before any of its successors. 
+- Topological sorting - on Directed Acyclic Graphs (DAG) orders vertices on a line such that all directed edges go left to right. Not possible if graph contains a directed cycle. Each DAG has at least one topological sort.
+  - Applications
+    - Allows an ordering to process each vertex before any of its successors.
     - Seeking for shortest (or longest path) from x to y, no vertex appearing after y in topological order can be part of the path
   - A directed graph is a DAG only if no back edges are found.
   - Labeling vertices in the reverse order that they are marked as processed find a topological sort for a DAG
@@ -425,7 +425,7 @@ Find smallest element and exchanging with A[1], find next and exchange with A[2]
 ## Merge sort
 - divide and conquer
 - Divide: Divide sequence into two subsequences of n/2
-- Conquer: Sort the two subsequences recursively using merge sort 
+- Conquer: Sort the two subsequences recursively using merge sort
 - Combine: Merge the two sorted subsequences
   - Find smallest of the two sorted, add to array, when a sequence is done, add all the remaining ones from the other one.
 - O(n log n)
@@ -576,3 +576,155 @@ height = number of edges in longest path (lg n)
 - presupposes that the set of subproblem parameters is known and that the relation between table positions and subproblems is established. Alternatively, memoize by hashing the subproblem parameters as keys
 - if all subproblems must be solved at least once, bottom-up DP algorith usually outperforms a top-down memoized by a constant factor.
 - if some subproblems in the space need not be solved, the memoized solution only solves the ones that are definitely required.
+
+## Combinatorial Search
+
+### Backtracking
+```coffeescript
+# Pseudocode
+backtrack-DFS =  (A, k) ->
+  if A = (a1, a2, a3, ... ak) is a solution then report it
+  else
+    k++
+    compute Sk
+    until Sk.empty?
+      ak = an element in Sk
+      Sk = Sk - ak
+      backtrack-DFS(A, k) # DFS uses less space (proportional to height)
+
+backtrack = (a, k, input) ->
+  var candidates,
+      ncandidates,
+      i
+  processSolution(a, k, input) if isSolution(a, k, input)
+  else
+    k++
+    candidates = constructCandidates(a, k, input)
+    for candidate in candidates
+      a[k] = candidate
+      makeMove(a, k, input)
+      backtrack(a, k, input)
+      unmakeMove(a, k, input)
+      return if finished
+```
+
+#### All subsets
+
+- 2<sup>n</sup> solutions
+```coffeescript
+isSolution = (a, k, n) ->
+  k == n
+
+constructCandidates = (a, k, input) ->
+  [true, false] # With and without the element in the subset
+
+processSolution = (a, k, input) ->
+  for i in [0..k]
+    print i if a[i] == true
+
+generateSubsets = (n) ->
+  solutions = []
+  backtrack(solutions, 0, n)
+```
+
+#### All Permutations
+
+- n! solutions
+```coffeescript
+constructCandidates = (a, k, input) ->
+  inPerm = for in in [0..NMAX]
+    inPerm[i] = false
+  for in in [0..k]
+    inPerm[a[i]] = true
+
+  candidates = for i in [0..n] when inPerm[i] == false # return all items not yet in the permutation
+
+# processSolution and isSolution same as subsets
+generatePermutations = (n) ->
+  solutions = []
+  backtrack(solution, 0, n )
+
+```
+
+#### All paths in a graph
+
+- Paths from s to t - no explicit formula for solution count, given that depends on the graph
+- Starting point is always s (`S<sub>1</sub> = {s}`)
+- Second candidate are such that (s,v) is an edge in the graph
+- S<sub>k + 1</sub> consists of the vertices adjacent to a<sub>k</sub> that haven't been used in the partial solution A
+```coffeescript
+constructCandidates = (a, k, n) ->
+  inSol = for in in [0..NMAX]
+    inSol[i] = false
+  for in in [0..k]
+    inSol[a[i]] = true
+
+  candidates = []
+
+  if k == 1
+    candidates.push(1)
+  else
+    last = a[k -1]
+    edge = g.edges[last)]
+    while edge != null
+      if !inSol(edge.vertex)
+        candidates.push(edge.vertex)
+      edge = edge.next
+  candidates
+
+isSolution = (a, k, t) ->
+  return a[k] == t
+
+processSolution = (a, k) ->
+  solutionCount++
+```
+
+### Search pruning
+
+- Enumerating all n! permutations of n vertices of the graph and selecting the best one yield the correct algorithm for optimal solution to TSP
+  - For each permutation see if edges exist, and if so, add weights together
+  - Wasteful to calculate all permutations first (if edge (v1, v2) is not in graph, no need to calculate the (n-2)! permutations starting with (v1, v2))
+  - Better to prune the search after v1, v2 and continue to v1, v3. Restricting the search greatly reduces complexity
+- Pruning consists of cutting off the search as soon as we know the partial solution cannot be extended to a full solution
+  - In TSP, we search for tour with lowest cost. If during the search we encounter a tour with cost C<sub>t</sub>
+and later find a partial solution with cost C<sub>a</sub> > C<sub>t</sub>, there's no point in continuing down this route
+
+**Combinatorial searches, when combined with pruning, can find the optimal solution for small optimization problems. How small depends on the problem,
+but typical sizes are betwen 15 and 50 items
+
+### Heuristic Search methods
+
+#### Random Sampling (Monte Carlo method)
+
+- Repeatedly construct random solutions, evaluate them (cost-wise) and stop whenever a "good enough" solution is found. Generally good enough means
+we're tired of waiting. Report best solution found in the course of sampling
+- Requires that we're able to select elements uniformly at random
+- Works when
+  - there's a high number of acceptable solutions
+  - there's no coherence in the solution space; no sense of "getting closer" to a solution (TSP is **not** such a problem, it is highly coherent)
+
+#### Local Search
+
+- Uses a local neighbourhood around every element in the solution space
+- Proceeds to the most promising candidate in X's nhood
+- Want to find a general transition mechanism by chaning the current solution slightly rather than generating the nhood graph. Typical transitions:
+  - Swapping random pair of items
+  - Inserting/deleting a single item in the solution
+- Works when
+  - there is great coherence in the solution space
+  - whenever the cost of incremental evaluation is cheaper than the cost of global evaluation
+- Primary drawback is that once we find a local optimum, nothing more to do other than try a new random point
+
+#### Simulated annealing
+
+- Allows transitions to more expensive (inferior) solutions
+- Prevents getting stuck in local optima
+- Every loop does a random "cooling schedule", which governs if we accept a bad solution as a function of time
+- At the beginning of the search we are eager to use randomness to explore widely. As search progresses, we seek to
+limit transitions to local improvements and optimizations
+- Temperature decrementing function is usually of the form t<sub>k</sub> - a*t<sub>k-1</sub>, to produce exponential decay instead of linear
+- Acceptance criteria, when C(s<sub>i</sub>) < C(s<sub>i + 1</sub>) **or** transition probability is greater than some random number (allowing negative transitions)
+  - At starting temperatures, most transitions are accepted and as tme goes by, this chance gets reduced (Probability is inversely proportional to (k-t))
+- Stop when current solution has not changed or improved with the last iteration
+
+
