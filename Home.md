@@ -4,7 +4,7 @@
 * n<sup>2</sup> usable up to n = 10k, useless for n > 1M
 * 2<sup>n</sup> impractical for n > 40
 * n and nlogn practical 1B+
-* lgn
+* lgn works for any value of n
 * `1 < n log n < n < log n < n2 < n3 < 2n < n!`
 
 ## Data Structures
