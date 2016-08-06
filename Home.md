@@ -5,7 +5,7 @@
 * 2<sup>n</sup> impractical for n > 40
 * n and nlogn practical 1B+
 * lgn works for any value of n
-* `1 < n log n < n < log n < n2 < n3 < 2n < n!`
+* 1 < n log(n) < n < log(n) < n<sup>2</sup> < n<sup>3</sup> < 2<sup>n</sup> < n!
 
 ## Data Structures
 
