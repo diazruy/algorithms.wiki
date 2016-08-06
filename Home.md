@@ -1,5 +1,5 @@
 ## Growth Rates and Dominance relations
-* n! useless for n >= 0
+* n! useless for n >= 20
 * 2<sup>n</sup> impractical for n > 40
 * n<sup>2</sup> usable up to n = 10k, useless for n > 1M
 * 2<sup>n</sup> impractical for n > 40
