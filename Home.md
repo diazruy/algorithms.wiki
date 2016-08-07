@@ -337,12 +337,11 @@ finished = false
 DFS = (graph, u) ->
   return if(finished) # allow for search termination
   u.state = 'discovered'
-  processVertex(u)
+  processVertexEarly(u)
   u.entry = time
   time++
   for edgenode in u.edges
-    processVertexEarly(edgenode.vertex)
-    v = edge.vertex
+    v = edgenode.vertex
     if v.isUndiscovered()
       v.parent = u
       processEdge(u, v) # treeEdge
