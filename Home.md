@@ -2,7 +2,6 @@
 * n! useless for n >= 20
 * 2<sup>n</sup> impractical for n > 40
 * n<sup>2</sup> usable up to n = 10k, useless for n > 1M
-* 2<sup>n</sup> impractical for n > 40
 * n and nlogn practical 1B+
 * lgn works for any value of n
 * 1 < n log(n) < n < log(n) < n<sup>2</sup> < n<sup>3</sup> < 2<sup>n</sup> < n!
@@ -65,6 +64,7 @@ Retrieve data by content (search by key)
 - Can be used for dictionaries and priority queue
 - Binary search tree property: if node y is in left subtree of x, key[y] &le; key[x]; if node y is in right subtree of x, key[x] &le; key[y]
 - Inorder tree walk - print out keys in sorted order
+
   ```
   inorder = (node)->
     if node != nil
@@ -73,6 +73,7 @@ Retrieve data by content (search by key)
       inorder(node.right)
   ```
 - Search
+
   ```
   searchRecursive = (node, k) ->
     return node if node.nil? || node.key == k
