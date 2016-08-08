@@ -83,7 +83,7 @@ Retrieve data by content (search by key)
       search(node.right, k)
   # More efficient on most computers (why?)
   searchIterative = (node, k) ->
-    while x != nil && k != node.key
+    while node?.key != k
       if k < node.key
         node = node.left
       else
