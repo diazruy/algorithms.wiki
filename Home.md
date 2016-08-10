@@ -190,6 +190,57 @@ Retrieve data by content (search by key)
   * Case 3: z's uncle y is black and z is a left child - (colour changes?) rotate right
 * After deleting, run auxiliar rb-delete-fixup if y is black (the spliced node)
 
+### Heaps
+
+- An array that can be viewed as a nearly complete binary tree
+- Tree is filled on all levels except possibly the lowest, which is filled from the left
+- A heap is represented by an array and two attributes: length and heap-size. (heap-size <= length)
+- Root of the tree is the first element in the array
+- Indices of parent and children are computed by:
+  - `parent = (i)-> Math.floor((i+1)/2) - 1`
+  - `leftChild = (i) -> 2*(i+1) - 1`
+  - `rightChild = (i) -> 2*(i+1) // leftChild(i) + 1`
+- Two types of heaps: max-heap and min-heap
+  - max-heap - A[parent(i)] >= A[i]; largest element stored at root
+  - min-heap - A[parent(i)] <= A[i]; smallest element stored at root
+- The height of the heap of lg n.
+- Elements A[(&lfloor;n/2&rfloor;+1)..n] are all leaves of the tree
+- Operations on heap are O(h) = O(lgn)
+  - maxHeapify/minHeapify - maintain heap-property (O(lgn)). Worst case is when the last row is exactly half full
+  - buildMaxHeap/buildMinHeap - produce a heap from an unsorted input (O(n))
+  - heapsort - sort in place. (O(nlgn))
+  - insert/extractMax/increaseKey/max - allow heap to be used as priority queue (O(lgn))
+- maxHeapify(A, i) - float value down to right place
+
+```coffeescript
+maxHeapify = (A,i) ->
+  l = left(i)
+  r = right(i)
+  largest = if l <= heapSize && A[l] > A[i] then l else i
+  if r <= heapSize && A[r] > A[largest]
+    largest = r
+  if largest != i
+    swap(A[i], A[largest])
+    maxHeapify(A, largest)
+```
+- buildMaxHeap(A) - Goes through each leave in the tree, which is a 1 element heap. Go through each remaining node (bottom-up) and call maxHeapify on each
+
+```coffeescript
+buildMaxHeap = (A) ->
+  heapSize = A.length
+  for i in [Math.floor(A.length/2)..1]
+    maxHeapify(A, i-1)
+```
+- heapsort(a) - since max element is in root, we know its final position (A[n]) and can be swapped. Decreasing heap-size by 1 makes the remaining elements easily turned into a max-heap after calling maxHeapify on the new root
+
+```coffeescript
+heapsort = (A) ->
+  buildMaxHeap(A)
+  for i in [A.length..2]
+    swap(A[1], A[i])
+    heapSize--
+    maxHeapify(A, 1)
+```
 ### Priority Queue
 
 - Type of heap
