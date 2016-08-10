@@ -180,7 +180,7 @@ Retrieve data by content (search by key)
   Left Rotate(T, x) # O(1)
      y
     / \
-   x  C
+   x   C
   / \
   A B
   ```
