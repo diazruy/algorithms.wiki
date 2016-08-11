@@ -656,9 +656,9 @@ height = number of edges in longest path (lg n)
 - Applicable to optimization problems where there is an _optimal substructure_ and _overlapping subproblems_.
 - Steps
 
-  # Formulate answer as recurrence relation or recursive algorithm
-  # Show that the number of parameters values taken by the recurrence is bounded by a small polynomial
-  # Specify an order of evaluation for the recurrence so that the partial results you need are always available when you need them
+  1. Formulate answer as recurrence relation or recursive algorithm
+  1. Show that the number of parameters values taken by the recurrence is bounded by a small polynomial
+  1. Specify an order of evaluation for the recurrence so that the partial results you need are always available when you need them
 
 ### Optimal substructure
 
