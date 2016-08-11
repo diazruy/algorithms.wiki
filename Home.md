@@ -682,8 +682,8 @@ height = number of edges in longest path (lg n)
 ### Memoization
 
 - memoize the natural, but inefficient, recursive algorithm
-- maintain a table with subproblem solutions bu the control structure for filling the table is more like the recursive algorithm
-- each entry in table has initial special value to incidate it has not been filled yet
+- maintain a table with subproblem solutions but the control structure for filling the table is more like the recursive algorithm
+- each entry in table has initial special value to indicate it has not been filled yet
 - first time a subproblem is encountered, its solution is stored in the table
 - each subsequent time, the value from the table is looked up and returned
 - presupposes that the set of subproblem parameters is known and that the relation between table positions and subproblems is established. Alternatively, memoize by hashing the subproblem parameters as keys
@@ -706,9 +706,6 @@ backtrack-DFS =  (A, k) ->
       backtrack-DFS(A, k) # DFS uses less space (proportional to height)
 
 backtrack = (a, k, input) ->
-  var candidates,
-      ncandidates,
-      i
   if isSolution(a, k, input)
     processSolution(a, k, input) 
   else
@@ -763,7 +760,7 @@ generatePermutations = (n) ->
 #### All paths in a graph
 
 - Paths from s to t - no explicit formula for solution count, given that depends on the graph
-- Starting point is always s (`S<sub>1</sub> = {s}`)
+- Starting point is always s (S<sub>1</sub> = {s})
 - Second candidate are such that (s,v) is an edge in the graph
 - S<sub>k + 1</sub> consists of the vertices adjacent to a<sub>k</sub> that haven't been used in the partial solution A
 ```coffeescript
