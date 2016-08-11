@@ -472,7 +472,7 @@ Not possible if graph contains a directed cycle. Each DAG has at least one topol
     - Find directed cycles with DFS (any back edge plus down path is a cycle, all vertices of which form a strongly connected component.
     Reduce to single vertex and repeat. Terminate when no directed cycle remains and each vertex represents a strongly connected component
 
-##### Shorted path on weighted graphs
+##### Shortest path on weighted graphs
 
 ###### Dijkstra's Alorthm
 
@@ -491,7 +491,7 @@ dijkstra = (G, s, t) ->
   last = s
   while s!= t
     vnext = unknown vertex minimizing dist[v]
-    for each edge (v<sub>next</sub>, x)
+    for each edge (vnext, x)
       dist[x] = min(dist[x], dist[vnext] + w(vnext, x))
     last = vnext
     known.push(vnext)
