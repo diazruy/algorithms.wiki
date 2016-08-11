@@ -665,10 +665,10 @@ height = number of edges in longest path (lg n)
 - if an optimal solution to the problem contains within it optimal solutions to subproblems. This could also mean that a Greedy strategy applies.
 - must ensure that the range of subproblems considered includes those used in an optimal solution
 - Pattern:
-  # you show that a solution consists of making a choice. Making choice leaves one or more subproblems to solve
-  # you suppose that for a given problem you are given the choice that leads to an optimal solution
-  # given this choice, determine which subproblems ensue and how to characterize the resulting space of subproblems
-  # show that the solutions to the subproblems used within the optima solution must themselves be optimal by using a cut-and-paste technique
+  1. you show that a solution consists of making a choice. Making choice leaves one or more subproblems to solve
+  1. you suppose that for a given problem you are given the choice that leads to an optimal solution
+  1. given this choice, determine which subproblems ensue and how to characterize the resulting space of subproblems
+  1. show that the solutions to the subproblems used within the optima solution must themselves be optimal by using a cut-and-paste technique
 - uses optimal substructure in a bottom-up fashion (as opposed to greedy which is top-down)
 - subproblems must be independent (the solution to one subproblem does not affect the solution to another subproblem). They do not share resources
 
