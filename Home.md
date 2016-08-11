@@ -800,7 +800,7 @@ processSolution = (a, k) ->
   - In TSP, we search for tour with lowest cost. If during the search we encounter a tour with cost C<sub>t</sub>
 and later find a partial solution with cost C<sub>a</sub> > C<sub>t</sub>, there's no point in continuing down this route
 
-**Combinatorial searches, when combined with pruning, can find the optimal solution for small optimization problems. How small depends on the problem,
+Combinatorial searches, when combined with pruning, can find the optimal solution for small optimization problems. How small depends on the problem,
 but typical sizes are betwen 15 and 50 items
 
 ### Heuristic Search methods
@@ -846,5 +846,5 @@ limit transitions to local improvements and optimizations
 
 ## Combination (Binomial coefficient, n-choose-k)
 
-- <sub>n</sub>C<sub>k</sub> = n! / k!(n-k)
+- <sub>n</sub>C<sub>k</sub> = n! / k!(n-k)!
 
