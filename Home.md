@@ -7,7 +7,7 @@
 * 1 < n log(n) < n < log(n) < n<sup>2</sup> < n<sup>3</sup> < 2<sup>n</sup> < n!
 
 ## Data Structures
-
+bac
 - Contiguous: Array, matrix, heap, hash table
 - Linked: lists, trees, graph
 - Containers
@@ -709,7 +709,8 @@ backtrack = (a, k, input) ->
   var candidates,
       ncandidates,
       i
-  processSolution(a, k, input) if isSolution(a, k, input)
+  if isSolution(a, k, input)
+    processSolution(a, k, input) 
   else
     k++
     candidates = constructCandidates(a, k, input)
