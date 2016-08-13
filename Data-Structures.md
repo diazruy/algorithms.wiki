@@ -42,7 +42,14 @@ Retrieve data by content (search by key)
 - Full and complete binary tree: all non-leaf nodes have exactly two children (2<sup>n</sup> - 1 nodes)
 - Balanced trees - depth of subtrees will not vary by more than a certain amount
 - Traversal: in-order, pre-order, post-order
-- To identify identity between trees, a single traversal (in-, pre- or post-) is not sufficient. Must combine in-order with either pre- or post-order
+- To check identity between trees, a single traversal (in-, pre- or post-) is not sufficient. Must combine in-order with either pre- or post-order
+  - Need to insert special character to identify when a left or right node is null
+  ```
+   Same in-order, pre-order traversal, but not identical
+    3    3
+   /      \
+  3        3
+  ```
 
 ### Binary Search tree
 * left, right, parent, item
