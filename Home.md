@@ -866,3 +866,18 @@ limit transitions to local improvements and optimizations
   - `array[i >> 32] & 1 << (i & 0x1F)`
 - power of 2?
   - `(x & (x - 1)) == 0`
+
+## Powers of 2
+5 32
+8 256
+10 1024
+16 65536
+20 1M
+30 1B
+32 4GB
+40 1T
+
+### String manipulation
+
+_ ASCII printable characters 32 - 127
+- `"abbbc".charCodeAt(i) - 32` (or `- charCode('A')` depending on whether symbols/numbers are present)
