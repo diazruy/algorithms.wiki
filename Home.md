@@ -1,3 +1,3 @@
-- [Algorithms](Algorithms)
-- [Data Structures](Data Structures)
-- [Miscellaneous](Miscellaneous)
+- [[Algorithms|Algorithms]]
+- [[Data Structures|Data Structures]]
+- [[Miscellaneous|Miscellaneous]]
