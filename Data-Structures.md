@@ -37,7 +37,12 @@ Retrieve data by content (search by key)
     - balanced tree - use rotation to restructure
   - B-trees - for data sets that don't fit into main memory (more than 1M items)
 
-## Binary tree
+## Trees
+
+- Full and complete binary tree: all non-leaf nodes have exactly two children (2<sup>n</sup> - 1 nodes)
+- Balanced trees - depth of subtrees will not vary by more than a certain amount
+
+### Binary Search tree
 * left, right, parent, item
 * Search is O(height); h = logn for a balanced tree; h = n for worst case insertion order
   * A randomly built tree gives a height of logn
