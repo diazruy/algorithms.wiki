@@ -39,3 +39,7 @@
 ## Sum of all numbers
 
 - n(n-1)/2
+
+## Combination (Binomial coefficient, n-choose-k)
+
+- <sub>n</sub>C<sub>k</sub> = n! / k!(n-k)!
