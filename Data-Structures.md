@@ -63,11 +63,11 @@ Retrieve data by content (search by key)
 
   ```
   Invalid BST
-    20
-   /  \
-  10  30
-   \
-    25
+     20
+    /  \
+  10   30
+    \
+     25
   ```
 - Inorder tree walk - print out keys in sorted order
 
