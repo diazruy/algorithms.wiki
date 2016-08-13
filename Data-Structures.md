@@ -59,6 +59,16 @@ Retrieve data by content (search by key)
 - How does binary tree handle identity?
 - Can be used for dictionaries and priority queue
 - Binary search tree property: if node y is in left subtree of x, key[y] &le; key[x]; if node y is in right subtree of x, key[x] &le; key[y]
+  - Corollary: _all_ nodes in left subtree are less than x, and _all_ nodes in right subtree are more than x
+
+  ```
+  Invalid BST
+    20
+   /  \
+  10  30
+   \
+    25
+  ```
 - Inorder tree walk - print out keys in sorted order
 
   ```
