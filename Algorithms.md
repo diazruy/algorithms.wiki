@@ -497,7 +497,3 @@ limit transitions to local improvements and optimizations
 ## Combination (Binomial coefficient, n-choose-k)
 
 - <sub>n</sub>C<sub>k</sub> = n! / k!(n-k)!
-
-## Sum of all numbers
-
-- n(n-1)/2
