@@ -848,3 +848,18 @@ limit transitions to local improvements and optimizations
 
 - <sub>n</sub>C<sub>k</sub> = n! / k!(n-k)!
 
+## Bit Vectors
+
+- int >> 5 - find the word (>> 5 is division by 32, 2<sup>5</sup>=32)
+- int & 32 - find the bit within a word (int mod 32, `int & 011111b` or `int & 0x1F`)
+- Setting a bit
+  - `x | 1 << pos`
+  - `array[i >> 32] |= 1 << (i & 0x1F)`
+- clearing a bit: 
+  - `x & ~(1 << pos)`
+  - `array[i>>32] &= ~(1 << (i & 0x1F))`
+- flipping a bit:
+  - `x ^ (1 << pos)`
+- Testing a bit: 
+  - `x & (1 << pos)`
+  - `array[i >> 32] & 1 << (i & 0x1F)`
