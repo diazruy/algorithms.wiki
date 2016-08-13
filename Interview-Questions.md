@@ -1,0 +1,2 @@
+- [Code Career](http://codercareer.blogspot.ca/?m=1)
+- [CareerCup](https://www.careercup.com/)
