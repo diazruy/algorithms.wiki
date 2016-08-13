@@ -18,17 +18,24 @@
   - `(x & (x - 1)) == 0`
 
 ## Powers of 2
-5 32
-8 256
-10 1024
-16 65536
-20 1M
-30 1B
-32 4GB
-40 1T
+|exp|value|approx|X Bytes|
+|---|---|---|---|
+|5|32|||
+|8|256|||
+|10|1024|1 thousand|1K|
+|16|65536||64K|
+|20|1M|1 million|1M|
+|30|1B|1 billion|1B|
+|32|4GB||4G|
+|40|1T|1 trillion|1T|
 
-### String manipulation
+## String manipulation
 
-_ ASCII printable characters 32 - 127
-- `"abbbc".charCodeAt(i) - 32` (or `- charCode('A')` depending on whether symbols/numbers are present)
+- ASCII printable characters 32 - 127
+- `"abbbc".charCodeAt(i) - 32` (or `- 'A'.charCode(0)` depending on whether symbols/numbers are present)
 - `String.fromCharCode(65) // A`
+
+
+## Sum of all numbers
+
+- n(n-1)/2
