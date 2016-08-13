@@ -41,6 +41,7 @@ Retrieve data by content (search by key)
 
 - Full and complete binary tree: all non-leaf nodes have exactly two children (2<sup>n</sup> - 1 nodes)
 - Balanced trees - depth of subtrees will not vary by more than a certain amount
+- Traversal: in order, pre-order, post-order
 
 ### Binary Search tree
 * left, right, parent, item
