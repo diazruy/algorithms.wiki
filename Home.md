@@ -881,3 +881,4 @@ limit transitions to local improvements and optimizations
 
 _ ASCII printable characters 32 - 127
 - `"abbbc".charCodeAt(i) - 32` (or `- charCode('A')` depending on whether symbols/numbers are present)
+- `String.fromCharCode(65) // A`
