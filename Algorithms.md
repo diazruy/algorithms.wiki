@@ -494,6 +494,7 @@ limit transitions to local improvements and optimizations
   - On a mismatch, we don't need to go back to the spot where the pattern match began, we can continue
   from where the mismatch happened
 
-## Combination (Binomial coefficient, n-choose-k)
+## Linked List
 
-- <sub>n</sub>C<sub>k</sub> = n! / k!(n-k)!
+- Recursive solutions are common
+- Slow Runner/Fast runner
