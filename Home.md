@@ -860,6 +860,7 @@ limit transitions to local improvements and optimizations
   - `array[i>>32] &= ~(1 << (i & 0x1F))`
 - flipping a bit:
   - `x ^ (1 << pos)`
+  - `array[1 >> 32] ^= 1 << (i & 0x1F)`
 - Testing a bit: 
   - `x & (1 << pos)`
   - `array[i >> 32] & 1 << (i & 0x1F)`
