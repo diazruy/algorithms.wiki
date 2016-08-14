@@ -48,4 +48,21 @@
 
 ![](http://mathurl.com/zy84z5l.png)
 
+### Factoring a quadratic
 
+- Given ax<sup>2</sup> + bx + c
+- 2x<sup>2</sup> + x – 6
+  - Find factors of a*c (-12) that added equal b (1) => (-3, +4)
+  - Place them in opposite corners
+  - Factor out each row and column
+    - Keep sign of top/left cell
+
+    ![](http://www.purplemath.com/modules/quads/quad06.gif)
+  - (2x - 3)(x + )
+  
+## Probability
+
+- P(A and B) = P(B given A)*P(A)
+  - Corollary: P(A and B) = P(B) * P(A) for independent events
+- P(A or B) = P(A) + P(B) - P(A and B)
+  - Corollary: P(A or B) = P(A) + P(B) for mutually exclusive events
