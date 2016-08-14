@@ -498,3 +498,9 @@ limit transitions to local improvements and optimizations
 
 - Recursive solutions are common
 - Slow Runner/Fast runner
+
+## Recursion
+
+- Bottom-up - build a solution for one case off of the previous case
+- Top-down - divide the problem for case N into subproblems
+- Can be space inefficient (each call adds a layer to the stack)x
