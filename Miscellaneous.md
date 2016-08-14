@@ -46,6 +46,6 @@
 
 ## Quadratic formula
 
-![](http://mathurl.com/zp7d97s.png)
+![](http://mathurl.com/zy84z5l.png)
 
 
