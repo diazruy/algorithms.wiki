@@ -6,205 +6,25 @@
 * lgn works for any value of n
 * 1 < n log(n) < n < log(n) < n<sup>2</sup> < n<sup>3</sup> < 2<sup>n</sup> < n!
 
+## Bubble sort
+
+- Runtime: O(n<sup>2</sup>) average and worst case 
+- Memory: O(1)
+
 ## Insertion sort
 
 - Incremental approach
 - In place
 - Find element, insert it in its right position in the sorted array (swap with last if smaller, until position is correct)
-- worst case O(n<sup>2</sup>)
-- average case O(n<sup>2</sup>)
-- Faster than merge sort for small n (<20)
-
-## Graph search
-
-- Mark each vertex during exploration as: undiscovered -> discovered -> processed
-- Ignore edges that go to discovered/processed nodes
-- Graph could have separate connected components
-
-### Breadth-first Search
-
-```coffeescript
-BFS = (G, start) ->
-  for u in G.vertices (except start)
-    u.state = 'undiscovered'
-    u.parent = nil
-  start.state = 'discovered'
-  s.parent = nil
-  queue = new Q()
-  queue.enqueue(s)
-  until queue.isEmpty
-    u = queue.dequeue
-    processVertexEarly(u.vertex)
-    for edgenode in u.edges
-      v = edgenode.vertex
-      if v.state == 'processed' || g.isDirected
-        processEdge(u, v)
-      if v.state == 'undiscovered'
-        v.state = 'discovered'
-        v.parent = u
-        queue.enqueue(v)
-     u.state = 'processed'
-     processVertexLate(u)
-```
-- Useful to find interesting paths
-- Unique path from root to node x is the shortest path **on onweighted graphs**. Can reconstruct path following ancestor chain up from x.parent (can be done with a stack or recursively
-- Find number of connected components
-- Two-coloring bipartite graphs
-
-### Depth-First search
-- Uses a stack instead of a queue
-- Keeping track of traversal time (tick every time we enter or exit a vertex) allows certain features
-- DFS has recursive implementation which eliminates need for stack
-```coffeescript
-time = 0
-finished = false
-DFS = (graph, u) ->
-  return if(finished) # allow for search termination
-  u.state = 'discovered'
-  processVertexEarly(u)
-  u.entry = time
-  time++
-  for edgenode in u.edges
-    v = edgenode.vertex
-    if v.isUndiscovered()
-      v.parent = u
-      processEdge(u, v) # treeEdge
-      DFS(graph, v)
-    else if !v.isProcessed() || g.isDirected
-      processEdge(v, y) # backEdge
-      return if finished
-    processVertexLate(v)
-    u.state = 'processed'
-    u.exit = time
-    time++
-
-processEdge = (x, y) ->
-  if y.parent == x
-    # Tree edge
-  if y.isDiscovered() && !y.isProcessed()
-    # Back edge
-  # On directed graphs
-  if y.isProcessed()
-    if y.entry > x.entry
-      # Forward edge
-    else
-      # Cross edge
-
-  if isBackEdge && x.parent != y && y.entry < x.reachableAncestor # reachableAncestor initialized to itself
-    x.reachableAncestor = y
-```
-
-- Time intervals allow
-  - identification of ancestry (time interval of y must be properly nested within ancestor x)
-  - number of descendants - (exit - entry)/2
-  - useful in topological sorting and biconnected/strongly-connected components
-- Partitions edges of undirected graph into:
-  - tree edges: discover new vertices, encoded in parent relation
-  - back edges: those whose other endpoint is an ancestor of the vertex being expanded (point back into the tree)
-- Applications
-  - Finding cycles - back edges indicate cycles in an undirected graph. If no back edges exist, there are no cycles (set `finished = true` in processEdge to finish early)
-  - Articulation vertices (cut-nodes) - removal of which disconnects a connected component. Graphs without an articulation vertex are called biconnected
-    - If root has more than one child, it's an articulation vertex (root cut-node)
-    - if `x.reachableAncestor == x`, deleting the edge (x.parent, x) disconnects the graph, so v.parent must be articulation vertex (bridge cut-node). x is also an articulation vertex unless it's a leaf (leaves are never articulation vertices).
-    - if `x.reachableAncestor == x.parent`, deleting x.parent must sever x, and therefore is a parent cut-node
-    - Calculate and update `reachableAncestor` in `processVertexLate`
-    ```coffeescript
-    processVertexLate = (v) ->
-      timeV = v.reachableAncestor.entry
-      timeParent = v.parent.reachableAncestor.entry
-      if timeV < timeParent
-        v.parent.reachableAncestor = v.reachableAncestor
-    ```
-  - Find Bridge edges - edge (x,y) is a bridge if a) it's a tree edge and b) there are no back edges from y or below to x or above
-
-### DFS on Directed graphs
-- Topological sorting - on Directed Acyclic Graphs (DAG) orders vertices on a line such that all directed edges go left to right.
-Not possible if graph contains a directed cycle. Each DAG has at least one topological sort.
-  - Applications
-    - Allows an ordering to process each vertex before any of its successors.
-    - Seeking for shortest (or longest path) from x to y, no vertex appearing after y in topological order can be part of the path
-  - A directed graph is a DAG only if no back edges are found.
-  - Labeling vertices in the reverse order that they are marked as processed find a topological sort for a DAG
-  ```coffeescript
-  processVertexLate = (v) ->
-    stack.push(v)
-
-  topologicalSort = (graph) ->
-    stack = Stack.new
-    for vertex in g.vertices
-      if !vertex.isDiscovered()
-        DFS(g, vertex)
-    printStack(stack)
-  ```
-- Strongly Connected Components - when there is a directed path between any two vertices
-  - Do a BFS or DFS from an arbitrary vertex. Unless every vertex is reachable from v, it can't be strongly connected
-  - Repeat same search reversing all edges
-  - Graph is strongly connected if all vertices are reachable from v and v is reachable from all vertices
-  - Non-strongly connected graphs can be broken down into strongly connected components.
-    - Find directed cycles with DFS (any back edge plus down path is a cycle, all vertices of which form a strongly connected component.
-    Reduce to single vertex and repeat. Terminate when no directed cycle remains and each vertex represents a strongly connected component
-
-### Shortest path on weighted graphs
-
-#### Dijkstra's Alorthm
-
-- Proceeds in a number of rounds finding the shortest path from s to some new vertex x, where the new vertex is that which minimizes the total
-distance so far (dist(s, v<sub>i</sub>)plus the distance to the new vertex (w(v<sub>i</sub>, x))
-- Once we find the shortest path to x, we check all outgoing edges of x to see whether there's a better path from s so some unknown vertex through x
-- Only works correctly on graphs with non-negative edges
-
-```coffeescript
-# Pseudocode
-dijkstra = (G, s, t) ->
-  known = [s]
-  dist = Infinity for i in [0..n]
-  for each edge (s,v)
-    dist[v] = w(s, v)
-  last = s
-  while s!= t
-    vnext = unknown vertex minimizing dist[v]
-    for each edge (vnext, x)
-      dist[x] = min(dist[x], dist[vnext] + w(vnext, x))
-    last = vnext
-    known.push(vnext)
-
-dijkstra = (G, start) -> # Finds shortest path to ALL vertices
-  inTree = [], distance = [], parent =[]
-  for i in [0..g.numVertices]
-    inTree.push(false)
-    distance.push(Math.Infinity)
-    parent.push(-1)
-
-  distance[s] = 0
-  v = start
-  while inTree[v] == false
-    inTree[v] = true
-    p = g.edges[v]
-    while p != nil
-      w = p.y
-      weight = p.weight
-      if distance[w] > distance[v] + weight
-        distance[w] = distance[v] + weight
-        parent[w] = v
-      p = p.next
-
-    v = 1
-    dist = Math.Infinity
-    for i in [0..g.numVertices]
-      if inTree[i] == false && (dist > distance[i])
-        dist = distance[i]
-        v = i
-```
-
-#### A\* Alorthm
-
-- When choosing next node x, take into account the estimated cost to the goal using heuristics. A common one is linear distance
-- Choose node that minimzes dist(s,v) + weight(v,x) + estimatedCostToGoal(x)
-- Dijsktra is a special case of this where the estimated cost is always 0.
+- Runtime: O(n<sup>2</sup>) average and worst case
+  - Faster than merge sort for small n (<20)
+- Memory: O(1)
 
 ## Selection sort
 
-Find smallest element and exchanging with A[1], find next and exchange with A[2]...
+- Find smallest element and exchanging with A[1], find next and exchange with A[2]...
+- Runtime: O(n<sup>2</sup>) average and worst case 
+- Memory: O(1)
 
 ## Merge sort
 - divide and conquer
@@ -212,7 +32,8 @@ Find smallest element and exchanging with A[1], find next and exchange with A[2]
 - Conquer: Sort the two subsequences recursively using merge sort
 - Combine: Merge the two sorted subsequences
   - Find smallest of the two sorted, add to array, when a sequence is done, add all the remaining ones from the other one.
-- O(n log n)
+- Runtime: O(n log n) average and worst case
+- Memory: varies
 
 ## Heapsort
 
@@ -250,14 +71,14 @@ height = number of edges in longest path (lg n)
 
 ## Quicksort
 
-- worst case O(n<sup>2</sup>)
-- expected O(n log n)
 - In place
 - Divide: partition into A[p..q-1] and A[q+1..r] such that all in first are less than q and all in second are more than q. Compute index of q as part of this
 - Conquer: sort the two subarrays recursively with quicksort
 - Combine: nothing to do here
 - worst case on sorted input (O(n<sup>2</sup>))
 - Randomizing input to obtain average-case performance
+- Runtime: worst case O(n<sup>2</sup>), expected O(n log n)
+- Memory: O(logn)
 
 - _partition(A, p, r)_
   - pivot is A[r]
@@ -285,11 +106,11 @@ height = number of edges in longest path (lg n)
 ## Radix sort
 
 - uses counting sort (or some other stable sorting) to sort each of the digits
-- O(n)
 - Sort by least significant digit, then second, then third, etc.
 - Might make fewer passes than quicksort over the n keys, but each pass may be longer
 - Which one is preferable depends on implementations, underlying machine (quicksort uses hardware caches more effectively) and the input data.
 - Not in place, so if primary memory is scarce, an in place algo may be preferable
+- Runtime O(kn)
 
 ## Bucket sort
 
@@ -298,8 +119,8 @@ height = number of edges in longest path (lg n)
 - Distribute elements into corresponding bucket
 - Sort bucket (with insertion sort, given that small number is expected)
 - Join items from the buckets
-- Requires additional n-sized array of linked lists
-- O(n)
+- Runtime: O(n)
+- Memory: O(n)?, Requires additional n-sized array of linked lists
 
 ## Dynamic Programming
 
@@ -503,4 +324,192 @@ limit transitions to local improvements and optimizations
 
 - Bottom-up - build a solution for one case off of the previous case
 - Top-down - divide the problem for case N into subproblems
-- Can be space inefficient (each call adds a layer to the stack)x
+- Can be space inefficient (each call adds a layer to the stack)
+
+
+## Graph search
+
+- Mark each vertex during exploration as: undiscovered -> discovered -> processed
+- Ignore edges that go to discovered/processed nodes
+- Graph could have separate connected components
+
+### Breadth-first Search
+
+```coffeescript
+BFS = (G, start) ->
+  for u in G.vertices (except start)
+    u.state = 'undiscovered'
+    u.parent = nil
+  start.state = 'discovered'
+  s.parent = nil
+  queue = new Q()
+  queue.enqueue(s)
+  until queue.isEmpty
+    u = queue.dequeue
+    processVertexEarly(u.vertex)
+    for edgenode in u.edges
+      v = edgenode.vertex
+      if v.state == 'processed' || g.isDirected
+        processEdge(u, v)
+      if v.state == 'undiscovered'
+        v.state = 'discovered'
+        v.parent = u
+        queue.enqueue(v)
+     u.state = 'processed'
+     processVertexLate(u)
+```
+- Useful to find interesting paths
+- Unique path from root to node x is the shortest path **on onweighted graphs**. Can reconstruct path following ancestor chain up from x.parent (can be done with a stack or recursively
+- Find number of connected components
+- Two-coloring bipartite graphs
+
+### Depth-First search
+- Uses a stack instead of a queue
+- Keeping track of traversal time (tick every time we enter or exit a vertex) allows certain features
+- DFS has recursive implementation which eliminates need for stack
+```coffeescript
+time = 0
+finished = false
+DFS = (graph, u) ->
+  return if(finished) # allow for search termination
+  u.state = 'discovered'
+  processVertexEarly(u)
+  u.entry = time
+  time++
+  for edgenode in u.edges
+    v = edgenode.vertex
+    if v.isUndiscovered()
+      v.parent = u
+      processEdge(u, v) # treeEdge
+      DFS(graph, v)
+    else if !v.isProcessed() || g.isDirected
+      processEdge(v, y) # backEdge
+      return if finished
+    processVertexLate(v)
+    u.state = 'processed'
+    u.exit = time
+    time++
+
+processEdge = (x, y) ->
+  if y.parent == x
+    # Tree edge
+  if y.isDiscovered() && !y.isProcessed()
+    # Back edge
+  # On directed graphs
+  if y.isProcessed()
+    if y.entry > x.entry
+      # Forward edge
+    else
+      # Cross edge
+
+  if isBackEdge && x.parent != y && y.entry < x.reachableAncestor # reachableAncestor initialized to itself
+    x.reachableAncestor = y
+```
+
+- Time intervals allow
+  - identification of ancestry (time interval of y must be properly nested within ancestor x)
+  - number of descendants - (exit - entry)/2
+  - useful in topological sorting and biconnected/strongly-connected components
+- Partitions edges of undirected graph into:
+  - tree edges: discover new vertices, encoded in parent relation
+  - back edges: those whose other endpoint is an ancestor of the vertex being expanded (point back into the tree)
+- Applications
+  - Finding cycles - back edges indicate cycles in an undirected graph. If no back edges exist, there are no cycles (set `finished = true` in processEdge to finish early)
+  - Articulation vertices (cut-nodes) - removal of which disconnects a connected component. Graphs without an articulation vertex are called biconnected
+    - If root has more than one child, it's an articulation vertex (root cut-node)
+    - if `x.reachableAncestor == x`, deleting the edge (x.parent, x) disconnects the graph, so v.parent must be articulation vertex (bridge cut-node). x is also an articulation vertex unless it's a leaf (leaves are never articulation vertices).
+    - if `x.reachableAncestor == x.parent`, deleting x.parent must sever x, and therefore is a parent cut-node
+    - Calculate and update `reachableAncestor` in `processVertexLate`
+    ```coffeescript
+    processVertexLate = (v) ->
+      timeV = v.reachableAncestor.entry
+      timeParent = v.parent.reachableAncestor.entry
+      if timeV < timeParent
+        v.parent.reachableAncestor = v.reachableAncestor
+    ```
+  - Find Bridge edges - edge (x,y) is a bridge if a) it's a tree edge and b) there are no back edges from y or below to x or above
+
+### DFS on Directed graphs
+- Topological sorting - on Directed Acyclic Graphs (DAG) orders vertices on a line such that all directed edges go left to right.
+Not possible if graph contains a directed cycle. Each DAG has at least one topological sort.
+  - Applications
+    - Allows an ordering to process each vertex before any of its successors.
+    - Seeking for shortest (or longest path) from x to y, no vertex appearing after y in topological order can be part of the path
+  - A directed graph is a DAG only if no back edges are found.
+  - Labeling vertices in the reverse order that they are marked as processed find a topological sort for a DAG
+  ```coffeescript
+  processVertexLate = (v) ->
+    stack.push(v)
+
+  topologicalSort = (graph) ->
+    stack = Stack.new
+    for vertex in g.vertices
+      if !vertex.isDiscovered()
+        DFS(g, vertex)
+    printStack(stack)
+  ```
+- Strongly Connected Components - when there is a directed path between any two vertices
+  - Do a BFS or DFS from an arbitrary vertex. Unless every vertex is reachable from v, it can't be strongly connected
+  - Repeat same search reversing all edges
+  - Graph is strongly connected if all vertices are reachable from v and v is reachable from all vertices
+  - Non-strongly connected graphs can be broken down into strongly connected components.
+    - Find directed cycles with DFS (any back edge plus down path is a cycle, all vertices of which form a strongly connected component.
+    Reduce to single vertex and repeat. Terminate when no directed cycle remains and each vertex represents a strongly connected component
+
+### Shortest path on weighted graphs
+
+#### Dijkstra's Alorthm
+
+- Proceeds in a number of rounds finding the shortest path from s to some new vertex x, where the new vertex is that which minimizes the total
+distance so far (dist(s, v<sub>i</sub>)plus the distance to the new vertex (w(v<sub>i</sub>, x))
+- Once we find the shortest path to x, we check all outgoing edges of x to see whether there's a better path from s so some unknown vertex through x
+- Only works correctly on graphs with non-negative edges
+
+```coffeescript
+# Pseudocode
+dijkstra = (G, s, t) ->
+  known = [s]
+  dist = Infinity for i in [0..n]
+  for each edge (s,v)
+    dist[v] = w(s, v)
+  last = s
+  while s!= t
+    vnext = unknown vertex minimizing dist[v]
+    for each edge (vnext, x)
+      dist[x] = min(dist[x], dist[vnext] + w(vnext, x))
+    last = vnext
+    known.push(vnext)
+
+dijkstra = (G, start) -> # Finds shortest path to ALL vertices
+  inTree = [], distance = [], parent =[]
+  for i in [0..g.numVertices]
+    inTree.push(false)
+    distance.push(Math.Infinity)
+    parent.push(-1)
+
+  distance[s] = 0
+  v = start
+  while inTree[v] == false
+    inTree[v] = true
+    p = g.edges[v]
+    while p != nil
+      w = p.y
+      weight = p.weight
+      if distance[w] > distance[v] + weight
+        distance[w] = distance[v] + weight
+        parent[w] = v
+      p = p.next
+
+    v = 1
+    dist = Math.Infinity
+    for i in [0..g.numVertices]
+      if inTree[i] == false && (dist > distance[i])
+        dist = distance[i]
+        v = i
+```
+
+#### A\* Alorthm
+
+- When choosing next node x, take into account the estimated cost to the goal using heuristics. A common one is linear distance
+- Choose node that minimzes dist(s,v) + weight(v,x) + estimatedCostToGoal(x)
+- Dijsktra is a special case of this where the estimated cost is always 0.
